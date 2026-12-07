@@ -1,0 +1,81 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1.2rem;
+    min-height: 100%;
+}
+
+.grid-container > * {
+    box-shadow: -1px 1px 7px 0px rgba(0, 0, 0, 0.75);
+    text-align: center;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+/* Base: Diseño Mobile First (1 sola columna) */
+.grid-container {
+    display: grid;
+    gap: 10px;
+    grid-template-areas: 
+        "header" 
+        "navbar"
+        "aside"
+        "main"
+        "footer"; 
+}
+
+/* Asignación de áreas a los contenedores */
+.header {
+    grid-area: header;
+    background-color: blueviolet;
+}
+.navbar {
+    grid-area: navbar;
+    background-color: rgb(172, 42, 86);
+}
+.aside {
+    grid-area: aside;
+    background-color: crimson;
+}
+.main {
+    grid-area: main;
+    background-color: hotpink;
+}
+.footer {
+    grid-area: footer;
+    background-color: fuchsia;
+}
+
+/* Tablet / Pantallas medianas (min-width: 600px) */
+@media (min-width: 600px) {
+    .grid-container {
+        grid-template-columns: 200px 1fr;
+        grid-template-rows: 100px 50px 1fr 100px;
+        grid-template-areas:
+            "header header" 
+            "navbar navbar"
+            "aside  main"
+            "footer footer";
+    }
+}
+
+/* Escritorio / Pantallas grandes (min-width: 900px) */
+@media (min-width: 900px) {
+    .grid-container {
+        grid-template-columns: 200px 200px 1fr;
+        grid-template-rows: 100px 1fr 50px;
+        grid-template-areas:
+            "header header header" 
+            "navbar aside  main"
+            "footer footer footer";
+    }
+}
